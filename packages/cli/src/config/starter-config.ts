@@ -30,7 +30,7 @@ export function starterConfig(scope: "global" | "local"): string {
 # Each category adds a shuttle-<name> specialist that Loom and Tapestry can
 # delegate to. Without \`models\`, it runs on Shuttle's models. To pin one,
 # list models your harness offers, most preferred first, for example
-# models ["anthropic/claude-sonnet-5-5"].
+# models ["anthropic/claude-sonnet-5-6"].
 
 category backend {
   description "Backend APIs, services, persistence, and data integrity"

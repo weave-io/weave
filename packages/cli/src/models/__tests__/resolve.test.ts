@@ -64,27 +64,27 @@ describe("catalog fixtures", () => {
 describe("the builtin lists resolve as docs/model-resolution.md describes", () => {
   it("on a Copilot host, every agent gets its Claude entry in Copilot's spelling", () => {
     expect(resolveBuiltins("github-copilot")).toEqual({
-      loom: "github-copilot/claude-opus-5.5",
-      pattern: "github-copilot/claude-opus-5.5",
-      shuttle: "github-copilot/claude-sonnet-5.5",
-      spindle: "github-copilot/claude-sonnet-5.5",
-      tapestry: "github-copilot/claude-opus-5.5",
+      loom: "github-copilot/claude-opus-5.6",
+      pattern: "github-copilot/claude-opus-5.6",
+      shuttle: "github-copilot/claude-sonnet-5.6",
+      spindle: "github-copilot/claude-sonnet-5.6",
+      tapestry: "github-copilot/claude-opus-5.6",
       thread: "github-copilot/claude-haiku-5.5",
-      warp: "github-copilot/claude-opus-5.5",
-      weft: "github-copilot/claude-opus-5.5",
+      warp: "github-copilot/claude-opus-5.6",
+      weft: "github-copilot/claude-opus-5.6",
     });
   });
 
   it("on an Anthropic-only host, the dashed spelling", () => {
     expect(resolveBuiltins("anthropic")).toEqual({
-      loom: "anthropic/claude-opus-5-5",
-      pattern: "anthropic/claude-opus-5-5",
-      shuttle: "anthropic/claude-sonnet-5-5",
-      spindle: "anthropic/claude-sonnet-5-5",
-      tapestry: "anthropic/claude-opus-5-5",
+      loom: "anthropic/claude-opus-5-6",
+      pattern: "anthropic/claude-opus-5-6",
+      shuttle: "anthropic/claude-sonnet-5-6",
+      spindle: "anthropic/claude-sonnet-5-6",
+      tapestry: "anthropic/claude-opus-5-6",
       thread: "anthropic/claude-haiku-5-5",
-      warp: "anthropic/claude-opus-5-5",
-      weft: "anthropic/claude-opus-5-5",
+      warp: "anthropic/claude-opus-5-6",
+      weft: "anthropic/claude-opus-5-6",
     });
   });
 

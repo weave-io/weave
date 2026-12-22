@@ -160,7 +160,7 @@ describe("a user who has not opted in to model recommendations", () => {
     expect(stdout).toContain("mode        off");
     expect(stdout).toContain("Turn them on with settings { model_updates");
     expect(stdout).toMatch(
-      /loom\n\s+anthropic\/claude-sonnet-4-5\s+project\n\s+claude-opus-5\.5\s+builtin/,
+      /loom\n\s+anthropic\/claude-sonnet-4-5\s+project\n\s+claude-opus-5\.6\s+builtin/,
     );
     expect(machine.site.urls).toEqual([]);
   });
@@ -178,7 +178,7 @@ describe("a user who has not opted in to model recommendations", () => {
 describe("a notify user fetches a new list and applies it", () => {
   it("shows the list waiting, then applied, with each entry's source", async () => {
     const machine = new Machine({ [GLOBAL_CONFIG]: NOTIFY });
-    await machine.publish(list(1, ["claude-opus-5.6", "claude-opus-5.5"]));
+    await machine.publish(list(1, ["claude-opus-5.7", "claude-opus-5.6"]));
 
     const pending = await machine.weave(["validate"]);
     expect(pending.stdout).toContain("model_updates: notify (channel stable)");
@@ -194,8 +194,8 @@ describe("a notify user fetches a new list and applies it", () => {
     expect(update.stdout).toContain(
       [
         "  loom",
-        "    was  claude-opus-5.5, claude-opus-5-5, gpt-6-sol",
-        "    now  claude-opus-5.6, claude-opus-5.5, claude-opus-5-5, gpt-6-sol",
+        "    was  claude-opus-5.6, claude-opus-5-6, claude-opus-5.5, claude-opus-5-5, gpt-6-sol",
+        "    now  claude-opus-5.7, claude-opus-5.6, claude-opus-5-6, claude-opus-5.5, claude-opus-5-5, gpt-6-sol",
       ].join("\n"),
     );
     expect(machine.site.urls).toEqual([
@@ -225,7 +225,7 @@ describe("a notify user fetches a new list and applies it", () => {
     );
     expect(status.stdout).toContain("skipped     future-agent");
     expect(status.stdout).toMatch(
-      /loom\n\s+claude-opus-5\.6\s+recommended\n\s+claude-opus-5\.5\s+recommended\n\s+claude-opus-5-5\s+builtin/,
+      /loom\n\s+claude-opus-5\.7\s+recommended\n\s+claude-opus-5\.6\s+recommended\n\s+claude-opus-5-6\s+builtin/,
     );
 
     const validate = await machine.weave(["validate"]);
@@ -291,7 +291,7 @@ describe("a notify user fetches a new list and applies it", () => {
 describe("an auto user updates", () => {
   it("applies a newer list at once and prints old against new", async () => {
     const machine = new Machine({ [GLOBAL_CONFIG]: AUTO });
-    await machine.publish(list(1, ["claude-opus-5.6"]));
+    await machine.publish(list(1, ["claude-opus-5.7"]));
     await machine.weave(["models", "update"]);
     await machine.publish(list(2, ["claude-opus-6"]));
 
@@ -303,8 +303,8 @@ describe("an auto user updates", () => {
     expect(stdout).toContain(
       [
         "  loom",
-        "    was  claude-opus-5.6, claude-opus-5.5, claude-opus-5-5, gpt-6-sol",
-        "    now  claude-opus-6, claude-opus-5.5, claude-opus-5-5, gpt-6-sol",
+        "    was  claude-opus-5.7, claude-opus-5.6, claude-opus-5-6, claude-opus-5.5, claude-opus-5-5, gpt-6-sol",
+        "    now  claude-opus-6, claude-opus-5.6, claude-opus-5-6, claude-opus-5.5, claude-opus-5-5, gpt-6-sol",
       ].join("\n"),
     );
 
@@ -318,7 +318,13 @@ describe("an auto user updates", () => {
 describe("a list that repeats the models agents already run", () => {
   // The first stable list repeats the builtin lists. Applying it is real (the
   // list is now the applied one), but no agent's merged list changes.
-  const BUILTIN_LOOM = ["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"];
+  const BUILTIN_LOOM = [
+    "claude-opus-5.6",
+    "claude-opus-5-6",
+    "claude-opus-5.5",
+    "claude-opus-5-5",
+    "gpt-6-sol",
+  ];
 
   it("says which list an auto update applied and that no agent's models changed", async () => {
     const machine = new Machine({ [GLOBAL_CONFIG]: AUTO });
@@ -363,7 +369,7 @@ describe("a list that repeats the models agents already run", () => {
     const machine = new Machine({
       [GLOBAL_CONFIG]: `${AUTO}\nagent loom {\n  models ["claude-opus-6"]\n}\n`,
     });
-    await machine.publish(list(1, ["claude-opus-6", "claude-opus-5.5"]));
+    await machine.publish(list(1, ["claude-opus-6", "claude-opus-5.6"]));
 
     const { stdout } = await machine.weave(["models", "update"]);
     expect(stdout).toBe(
@@ -417,7 +423,7 @@ describe("the applied list is damaged", () => {
 
     const status = await machine.weave(["models", "status"]);
     expect(status.stdout).toContain("applied     not used:");
-    expect(status.stdout).toMatch(/loom\n\s+claude-opus-5\.5\s+builtin/);
+    expect(status.stdout).toMatch(/loom\n\s+claude-opus-5\.6\s+builtin/);
   });
 });
 
