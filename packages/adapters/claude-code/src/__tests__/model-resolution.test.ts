@@ -107,6 +107,22 @@ describe("Claude Code tier entries (Spec 39)", () => {
     expect(markdown).toContain("\nmodel: haiku\n");
   });
 
+  it.each([
+    ["claude-opus-5-6", "opus"],
+    ["claude-sonnet-5-6", "sonnet"],
+  ])("knows %s and writes it as the %s tier", (id, tier) => {
+    expect(CLAUDE_CODE_AVAILABLE_MODELS.has(id)).toBe(true);
+    const input = buildClaudeCodeModelInput(makeDescriptor({ models: [id] }));
+    const { model } = resolveAdapterModelIntent(input);
+    expect(model).toBe(id);
+    const markdown = translateAgentToMarkdown({
+      descriptor: makeDescriptor({ models: [id] }),
+      resolvedModel: model ?? "",
+      allowedTools: [],
+    });
+    expect(markdown).toContain(`\nmodel: ${tier}\n`);
+  });
+
   it("skips a user's unknown entry and lands on the tier", () => {
     const input = buildClaudeCodeModelInput(
       makeDescriptor({ models: ["not-a-claude-model", "haiku"] }),
