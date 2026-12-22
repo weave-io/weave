@@ -1,11 +1,19 @@
 {
   "id": "openrouter",
   "description": "OpenRouter: model IDs carry the vendor, as in evals/model-matrix.json, so an entry names them as openrouter/<vendor>/<model>.",
-  "updated": "2026-10-12",
+  "updated": "2026-12-22",
   "models": [
     {
       "providerID": "openrouter",
+      "id": "anthropic/claude-opus-5.6"
+    },
+    {
+      "providerID": "openrouter",
       "id": "anthropic/claude-opus-5.5"
+    },
+    {
+      "providerID": "openrouter",
+      "id": "anthropic/claude-sonnet-5.6"
     },
     {
       "providerID": "openrouter",
