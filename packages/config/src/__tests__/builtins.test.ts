@@ -279,13 +279,43 @@ describe("BUILTIN_MODELS_ISSUED", () => {
         .sort(([a], [b]) => a.localeCompare(b)),
     );
     expect({ issued: BUILTIN_MODELS_ISSUED, models }).toEqual({
-      issued: "2026-10-12T20:27:48Z",
+      issued: "2026-12-22T07:29:24Z",
       models: {
-        loom: ["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"],
-        pattern: ["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"],
-        shuttle: ["claude-sonnet-5.5", "claude-sonnet-5-5", "gpt-6-sol"],
-        spindle: ["claude-sonnet-5.5", "claude-sonnet-5-5", "gpt-6-luna"],
-        tapestry: ["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"],
+        loom: [
+          "claude-opus-5.6",
+          "claude-opus-5-6",
+          "claude-opus-5.5",
+          "claude-opus-5-5",
+          "gpt-6-sol",
+        ],
+        pattern: [
+          "claude-opus-5.6",
+          "claude-opus-5-6",
+          "claude-opus-5.5",
+          "claude-opus-5-5",
+          "gpt-6-sol",
+        ],
+        shuttle: [
+          "claude-sonnet-5.6",
+          "claude-sonnet-5-6",
+          "claude-sonnet-5.5",
+          "claude-sonnet-5-5",
+          "gpt-6-sol",
+        ],
+        spindle: [
+          "claude-sonnet-5.6",
+          "claude-sonnet-5-6",
+          "claude-sonnet-5.5",
+          "claude-sonnet-5-5",
+          "gpt-6-luna",
+        ],
+        tapestry: [
+          "claude-opus-5.6",
+          "claude-opus-5-6",
+          "claude-opus-5.5",
+          "claude-opus-5-5",
+          "gpt-6-sol",
+        ],
         thread: [
           "claude-haiku-5.5",
           "claude-haiku-5-5",
@@ -293,15 +323,27 @@ describe("BUILTIN_MODELS_ISSUED", () => {
           "claude-haiku-4-5",
           "gpt-6-luna",
         ],
-        warp: ["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"],
-        weft: ["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"],
+        warp: [
+          "claude-opus-5.6",
+          "claude-opus-5-6",
+          "claude-opus-5.5",
+          "claude-opus-5-5",
+          "gpt-6-sol",
+        ],
+        weft: [
+          "claude-opus-5.6",
+          "claude-opus-5-6",
+          "claude-opus-5.5",
+          "claude-opus-5-5",
+          "gpt-6-sol",
+        ],
       },
     });
   });
 
   it("is an ISO 8601 UTC timestamp", () => {
     expect(new Date(BUILTIN_MODELS_ISSUED).toISOString()).toBe(
-      "2026-10-12T20:27:48.000Z",
+      "2026-12-22T07:29:24.000Z",
     );
   });
 });

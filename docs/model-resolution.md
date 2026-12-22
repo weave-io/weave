@@ -32,13 +32,13 @@ The builtin agents in [`builtins.ts`](../packages/config/src/builtins.ts) defaul
 
 | Agent | `models` |
 | --- | --- |
-| loom, tapestry, pattern | `["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]` |
-| weft, warp | `["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]` |
-| shuttle | `["claude-sonnet-5.5", "claude-sonnet-5-5", "gpt-6-sol"]` |
-| spindle | `["claude-sonnet-5.5", "claude-sonnet-5-5", "gpt-6-luna"]` |
+| loom, tapestry, pattern | `["claude-opus-5.6", "claude-opus-5-6", "claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]` |
+| weft, warp | `["claude-opus-5.6", "claude-opus-5-6", "claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]` |
+| shuttle | `["claude-sonnet-5.6", "claude-sonnet-5-6", "claude-sonnet-5.5", "claude-sonnet-5-5", "gpt-6-sol"]` |
+| spindle | `["claude-sonnet-5.6", "claude-sonnet-5-6", "claude-sonnet-5.5", "claude-sonnet-5-5", "gpt-6-luna"]` |
 | thread | `["claude-haiku-5.5", "claude-haiku-5-5", "claude-haiku-4.5", "claude-haiku-4-5", "gpt-6-luna"]` |
 
-The eval records of [25 Sep 2026](artifacts/eval-default-models-2026-09-25.md), [29 Sep 2026](artifacts/eval-copilot-default-models-2026-09-29.md) and [12 Oct 2026](artifacts/eval-default-models-2026-10-12.md) give the scores behind these picks. Thread keeps Haiku 4.5 after Haiku 5.5 for a host that does not offer 5.5 yet: Copilot is rolling it out gradually, and an organisation's model policy can turn it off.
+The eval records of [25 Sep 2026](artifacts/eval-default-models-2026-09-25.md), [29 Sep 2026](artifacts/eval-copilot-default-models-2026-09-29.md) [12 Oct 2026](artifacts/eval-default-models-2026-10-12.md) and [22 Dec 2026](artifacts/eval-default-models-2026-12-22.md) give the scores behind these picks. Each list keeps the previous version after the current one, for a host that does not offer the new model yet: Copilot rolls new models out gradually, and an organisation's model policy can turn one off. So Thread keeps Haiku 4.5 after Haiku 5.5, and the Opus and Sonnet lists keep 5.5 after 5.6.
 
 **Why each Claude model is listed twice.** Catalogs spell Claude versions two ways. GitHub Copilot writes `claude-opus-5.5`, and Anthropic (and models.dev's `anthropic` provider) writes `claude-opus-5-5`. With only the Anthropic spelling, a Copilot-only OpenCode 2 host matched none of the Claude entries, so Loom, Tapestry, Pattern, Weft and Warp silently ran on `gpt-6-sol` and Thread on `gpt-6-luna`. The Copilot spelling comes first, so a host with both Copilot and Anthropic connected picks Copilot. OpenAI IDs are spelled the same everywhere.
 

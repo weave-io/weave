@@ -30,7 +30,7 @@ import weftPrompt from "../prompts/weft.md" with { type: "text" };
 
 /**
  * When the builtin `models` lists in `BUILTIN_WEAVE_SOURCE` were last set:
- * the time of the change for #314, in UTC.
+ * the time of the change for #329, in UTC.
  *
  * A published model recommendations list issued before this is rejected, so
  * an old list can never override newer builtins, even on a first opt-in or
@@ -38,7 +38,7 @@ import weftPrompt from "../prompts/weft.md" with { type: "text" };
  * builtin `models` list changes; `builtins.test.ts` pins the lists to this
  * value and fails until you do.
  */
-export const BUILTIN_MODELS_ISSUED = "2026-10-12T20:27:48Z";
+export const BUILTIN_MODELS_ISSUED = "2026-12-22T07:29:24Z";
 
 /**
  * Embedded builtin prompt contents, keyed by agent name.
@@ -84,10 +84,13 @@ export const BUILTIN_PROMPT_CONTENTS: Readonly<Record<string, string>> = {
  * offers, and every agent names one Anthropic and one OpenAI model, so a
  * harness that reaches only one vendor still gets that vendor's pick rather
  * than its own fallback. The choices, and the evals behind them, are recorded
- * in docs/artifacts/eval-default-models-2026-09-25.md.
+ * in docs/artifacts/eval-default-models-*.md, the latest being
+ * eval-default-models-2026-12-22.md. Each list keeps the previous version of
+ * its Claude model after the current one, for a host that does not offer the
+ * new one yet.
  *
  * A Claude model is named twice because catalogs spell it two ways: GitHub
- * Copilot writes `claude-opus-5.5`, Anthropic writes `claude-opus-5-5`. The
+ * Copilot writes `claude-opus-5.6`, Anthropic writes `claude-opus-5-6`. The
  * Copilot spelling comes first, so a Copilot host selects its own entry even
  * when an Anthropic provider is connected too. IDs carry no provider prefix:
  * OpenCode 2 resolves a bare ID only when exactly one live catalog entry
@@ -102,7 +105,7 @@ export const BUILTIN_WEAVE_SOURCE = `
 agent loom {
   description "Main orchestrator: classifies requests, routes bounded work to specialists, and sends plan-sized work to pattern; may read, write, execute, and delegate; select for requests that need coordination across several agents"
   prompt_file "loom.md"
-  models ["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]
+  models ["claude-opus-5.6", "claude-opus-5-6", "claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]
   mode primary
 
   tool_policy {
@@ -118,7 +121,7 @@ agent loom {
 agent tapestry {
   description "Plan execution coordinator: follows an approved plan task by task, delegates implementation, and verifies acceptance criteria; may read, write, execute, and delegate, but never implements itself; select to execute an existing plan"
   prompt_file "tapestry.md"
-  models ["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]
+  models ["claude-opus-5.6", "claude-opus-5-6", "claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]
   mode primary
 
   tool_policy {
@@ -133,7 +136,7 @@ agent tapestry {
 agent shuttle {
   description "General implementation worker: handles bounded coding, testing, debugging, and refactoring; may read, write, and run commands, but cannot delegate; select for scoped changes when no category shuttle matches the files"
   prompt_file "shuttle.md"
-  models ["claude-sonnet-5.5", "claude-sonnet-5-5", "gpt-6-sol"]
+  models ["claude-sonnet-5.6", "claude-sonnet-5-6", "claude-sonnet-5.5", "claude-sonnet-5-5", "gpt-6-sol"]
   mode subagent
 
   tool_policy {
@@ -155,7 +158,7 @@ agent shuttle {
 agent pattern {
   description "Strategic planner: turns a goal into a file-backed, sequenced plan with per-task acceptance criteria; writes plan files only and cannot execute or delegate; select before multi-file features or complex refactors"
   prompt_file "pattern.md"
-  models ["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]
+  models ["claude-opus-5.6", "claude-opus-5-6", "claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]
   mode subagent
 
   tool_policy {
@@ -197,7 +200,7 @@ agent thread {
 agent spindle {
   description "External researcher: checks official documentation, specifications, and library APIs with citations; network access but no writes, execution, or delegation; select when a decision needs facts outside this repository"
   prompt_file "spindle.md"
-  models ["claude-sonnet-5.5", "claude-sonnet-5-5", "gpt-6-luna"]
+  models ["claude-sonnet-5.6", "claude-sonnet-5-6", "claude-sonnet-5.5", "claude-sonnet-5-5", "gpt-6-luna"]
   mode subagent
 
   tool_policy {
@@ -218,7 +221,7 @@ agent spindle {
 agent weft {
   description "Code reviewer: checks correctness, quality, and maintainability and returns an approve or request-changes verdict; read-only, cannot execute or delegate; select after non-trivial changes"
   prompt_file "weft.md"
-  models ["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]
+  models ["claude-opus-5.6", "claude-opus-5-6", "claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]
   mode subagent
 
   tool_policy {
@@ -239,7 +242,7 @@ agent weft {
 agent warp {
   description "Security auditor: checks vulnerabilities, unsafe patterns, and specification compliance and returns an approve or block verdict; read-only, cannot execute or delegate; select when changes touch auth, crypto, tokens, secrets, sessions, CORS, CSP, or input validation"
   prompt_file "warp.md"
-  models ["claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]
+  models ["claude-opus-5.6", "claude-opus-5-6", "claude-opus-5.5", "claude-opus-5-5", "gpt-6-sol"]
   mode subagent
 
   tool_policy {
